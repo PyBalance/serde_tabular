@@ -19,6 +19,7 @@ anyhow = "1.0"
 serde = { version = "1.0", features = ["derive"] }
 chrono = { version = "0.4", features = ["serde"] }
 calamine = { version = "0.31", features = ["chrono"], optional = true }
+csv = "1.4"
 
 [dev-dependencies]
 # For examples/tests if needed

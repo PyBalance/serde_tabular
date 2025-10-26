@@ -23,7 +23,7 @@ serde_tabular = { path = "../serde_tabular", features = ["excel"] }
 
 Notes:
 - Feature `excel` is enabled by default. If you prefer explicit control, use `default-features = false, features = ["excel"]`.
-- The future `csv` feature is stubbed but not yet implemented.
+- CSV support is available via `features = ["csv"]`.
 
 ## Update
 
@@ -121,6 +121,12 @@ python3 examples/calamine_demo/generate_test_excel.py
 cargo run --manifest-path examples/calamine_demo/Cargo.toml
 ```
 
+- CSV demo (enable csv feature; provide `examples/csv_demo/test_data.csv`):
+
+```
+cargo run --manifest-path examples/csv_demo/Cargo.toml
+```
+
 ## 使用 examples（简要）
 
 - 运行最小示例：
@@ -131,6 +137,10 @@ cargo run --manifest-path examples/calamine_demo/Cargo.toml
   - 安装 Python 的 `openpyxl`（例如：`pip install openpyxl`）。
   - 生成测试 Excel：`python3 examples/calamine_demo/generate_test_excel.py`
   - 运行：`cargo run --manifest-path examples/calamine_demo/Cargo.toml`
+
+- 运行 CSV 演示：
+  - 准备 `examples/csv_demo/test_data.csv`（需包含表头，与 `examples/csv_demo/sample_model.rs` 的字段对应）。
+  - 运行：`cargo run --manifest-path examples/csv_demo/Cargo.toml`
 
 ## 通过 GitHub 安装
 
@@ -160,7 +170,7 @@ serde_tabular = { git = "git@github.com:PyBalance/serde_tabular.git", features =
 ## Features
 
 - `excel` (default): Excel reading via `calamine`
-- `csv` (planned): future CSV reader/deserializers
+- `csv`: CSV reader + serde helpers
 
 ## License
 
