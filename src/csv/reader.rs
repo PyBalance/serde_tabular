@@ -1,7 +1,6 @@
 use anyhow::Result;
 use csv::{Reader, ReaderBuilder};
 use serde::de::DeserializeOwned;
-use std::fs::File;
 use std::io::Read;
 
 /// 从文件路径读取 CSV 并反序列化为记录向量。
@@ -46,4 +45,3 @@ pub fn get_csv_headers(path: &str) -> Result<Vec<String>> {
     let hdrs = rdr.headers()?.iter().map(|s| s.to_string()).collect();
     Ok(hdrs)
 }
-

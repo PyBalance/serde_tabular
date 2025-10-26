@@ -51,11 +51,6 @@ pub mod csv {
 /// Prelude for convenient imports
 pub mod prelude {
     pub use crate::parsers::*;
-
-    #[cfg(feature = "excel")]
-    pub use crate::excel::*;
-
-    #[cfg(feature = "csv")]
-    pub use crate::csv::*;
+    // Avoid glob re-exports from excel/csv to prevent name collisions.
+    // Access format-specific helpers via `serde_tabular::excel` or `serde_tabular::csv`.
 }
-
