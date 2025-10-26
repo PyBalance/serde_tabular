@@ -1,0 +1,28 @@
+[package]
+name = "serde_tabular"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "Loose, locale-friendly parsers + serde helpers for spreadsheets (Excel/CSV)"
+repository = "https://github.com/PyBalance/serde_tabular"
+readme = "README.md"
+keywords = ["excel", "csv", "serde", "spreadsheet", "parsing"]
+categories = ["encoding", "parser-implementations"]
+
+[features]
+default = ["excel"]
+excel = ["dep:calamine"]
+csv = []
+
+[dependencies]
+anyhow = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+chrono = { version = "0.4", features = ["serde"] }
+calamine = { version = "0.31", features = ["chrono"], optional = true }
+
+[dev-dependencies]
+# For examples/tests if needed
+
+[[example]]
+name = "minimal_excel"
+required-features = ["excel"]

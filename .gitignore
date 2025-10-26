@@ -1,0 +1,29 @@
+# Rust build
+target/
+**/target/
+
+# For library crates, usually ignore Cargo.lock
+Cargo.lock
+
+# Editors/OS
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+
+# Python artifacts
+.venv/
+**/__pycache__/
+*.pyc
+
+# Example-generated files
+examples/calamine_demo/test_data.xlsx
+examples/data/minimal.xlsx
+
+# Local env files
+.env
+
+# Explicitly exclude agent instructions file
+AGENTS.md
+
