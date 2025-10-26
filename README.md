@@ -67,6 +67,26 @@ let names = get_sheet_names(&mut wb);
 println!("sheets = {:?}", names);
 ```
 
+Read legacy .xls explicitly or use auto-detection:
+
+```rust
+use serde_tabular::excel::{load_workbook_xls, load_workbook, get_sheet_names, load_sheet_data};
+use serde::Deserialize;
+
+#[derive(Deserialize)]
+struct Row { id: i64, name: String, value: f64 }
+
+// Explicit .xls
+let mut xls = load_workbook_xls("data.xls")?;
+let sheet = get_sheet_names(&mut xls).remove(0);
+let rows: Vec<Row> = load_sheet_data(&mut xls, &sheet)?;
+
+// Or auto-detect (.xls/.xlsx/.xlsb/.ods)
+let mut wb = load_workbook("data.xls")?;
+let sheet2 = get_sheet_names(&mut wb).remove(0);
+let rows2: Vec<Row> = load_sheet_data(&mut wb, &sheet2)?;
+```
+
 ## Available Excel Deserializers
 
 Import from `serde_tabular::excel::deserializers::*` and use with `#[serde(deserialize_with = "...")]`.
@@ -125,6 +145,13 @@ cargo run --manifest-path examples/calamine_demo/Cargo.toml
 
 ```
 cargo run --manifest-path examples/csv_demo/Cargo.toml
+```
+
+- XLS demo (old .xls format, Python xlwt required):
+
+```
+python3 examples/xls_demo/generate_test_xls.py
+cargo run --manifest-path examples/xls_demo/Cargo.toml
 ```
 
 ## 使用 examples（简要）

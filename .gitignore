@@ -21,6 +21,7 @@ Cargo.lock
 examples/calamine_demo/test_data.xlsx
 examples/data/minimal.xlsx
 examples/csv_demo/test_data.csv
+examples/xls_demo/test_data.xls
 
 # Local env files
 .env
